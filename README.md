@@ -1,13 +1,13 @@
 # Elmdoze · 榆树下小憩
 
-> 临时占位首屏，最终站点可能整体替换。仓库名 `landing` 与品牌解耦：品牌只存在于
-> `index.html` / `favicon.svg` / `<title>` 中，换站点只需替换这几个文件。
+> 临时占位首屏，最终站点可能整体替换。仓库名 `elmdoze-v0` 表示“临时的第 0 版”，
+> `elmdoze` 与 `elmdoze-www` 这两个名字仍然留空，正式站以后再占用。
 
 极简、轻松的静态首屏示例。配色跟随季节与时段自动变化，不使用绿色系。
 
 ## 仓库与部署
 
-- 仓库名：`houbyte/landing`（按用途命名，不占用 `elmdoze` 这个名字；站点作废后仍可复用）
+- 仓库名：`houbyte/elmdoze-v0`（`品牌-版本` 格式，表示临时版本；正式站以后可用 `elmdoze` 或 `elmdoze-www`）
 - 部署：GitHub Pages → Source 选 **Deploy from a branch**，Branch 选 `main`、目录选 `/ (root)`
 - 自定义域名：在仓库根目录新增 `CNAME` 文件，内容写你实际持有的域名（例如 `elmdoze.com`），
   再到 Settings → Pages 填 Custom domain 并勾选 Enforce HTTPS；`www` 用 CNAME 指向 `houbyte.github.io`
