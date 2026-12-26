@@ -8,6 +8,11 @@
 ## 仓库与部署
 
 - 仓库名：`houbyte/elmdoze-v0`（`品牌-版本` 格式，表示临时版本；正式站以后可用 `elmdoze` 或 `elmdoze-www`）
+- 三个访问地址：
+  - `https://elmdoze.com` —— 正式域名（DNS 生效后；项目站已绑定该域名）
+  - `https://houbyte.github.io/` —— 个人主页用户站（仓库 `houbyte.github.io`），当前同样展示这个占位首屏
+  - `https://houbyte.github.io/elmdoze-v0/` —— 项目站路径，会自动 301 到 `elmdoze.com`，日常不必用
+- 用户站不放 CNAME：用户站若绑自定义域名会套用到名下所有项目站
 - 部署：GitHub Pages → Source 选 **Deploy from a branch**，Branch 选 `main`、目录选 `/ (root)`
 - 自定义域名：在仓库根目录新增 `CNAME` 文件，内容写你实际持有的域名（例如 `elmdoze.com`），
   再到 Settings → Pages 填 Custom domain 并勾选 Enforce HTTPS；`www` 用 CNAME 指向 `houbyte.github.io`
