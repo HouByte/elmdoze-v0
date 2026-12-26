@@ -8,10 +8,13 @@
 ## 仓库与部署
 
 - 仓库名：`houbyte/elmdoze-v0`（`品牌-版本` 格式，表示临时版本；正式站以后可用 `elmdoze` 或 `elmdoze-www`）
-- 三个访问地址：
-  - `https://elmdoze.com` —— 正式域名（DNS 生效后；项目站已绑定该域名）
+- 访问地址（最终形态）：
+  - `https://www.elmdoze.com` —— 主地址，自定义域名，已强制 HTTPS
+  - `https://elmdoze.com` —— 301 跳到 www（apex 由 GitHub 自动跳转到 www 子域）
   - `https://houbyte.github.io/` —— 个人主页用户站（仓库 `houbyte.github.io`），当前同样展示这个占位首屏
-  - `https://houbyte.github.io/elmdoze-v0/` —— 项目站路径，会自动 301 到 `elmdoze.com`，日常不必用
+  - `https://houbyte.github.io/elmdoze-v0/` —— 项目站路径，301 跳到域名，日常不用管
+- `CNAME` 文件内容为 `www.elmdoze.com`：子域名签发证书只需几秒，apex 域名反而容易卡在证书签发上；apex 由 GitHub 自动 301 到 www
+- DNS（DNSPod）：`@` 一条 A 记录指向任意一个 Pages IP（如 `185.199.111.153`，apex 只承担跳转），`www` 一条 CNAME 指向 `houbyte.github.io`；其余三条 A 属冗余，想加再加，不影响使用
 - 用户站不放 CNAME：用户站若绑自定义域名会套用到名下所有项目站
 - 部署：GitHub Pages → Source 选 **Deploy from a branch**，Branch 选 `main`、目录选 `/ (root)`
 - 自定义域名：在仓库根目录新增 `CNAME` 文件，内容写你实际持有的域名（例如 `elmdoze.com`），
