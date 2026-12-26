@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN" data-season="winter" data-time="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elmdoze</title>
+  <meta name="description" content="榆树下，歇一会儿。">
+  <meta name="theme-color" content="#eef3f7">
+  <meta property="og:title" content="Elmdoze">
+  <meta property="og:description" content="榆树下，歇一会儿。">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到内容</a>
+
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Elmdoze 榆树下小憩 首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M10.6 25.6C5.2 19.9 5.2 11 10.6 4.6c5.4 6.4 5.4 15.3 0 21Z" fill="currentColor"/>
+          <path d="M10.6 24.8c0 2.3-.8 3.9-2.5 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M18.5 9.6h6.3l-6.3 5.8h6.3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-name">Elmdoze</span>
+      </a>
+      <p class="now-tag" id="now-tag">冬 · 白日</p>
+    </header>
+
+    <main class="stage" id="main" tabindex="-1">
+      <div class="hero-copy" aria-live="polite" aria-atomic="true">
+        <p class="dateline" id="dateline">2026年12月26日 · 星期六</p>
+        <h1 class="question" id="question">你上一次抬头看天，是什么时候？</h1>
+      </div>
+      <p class="motto">榆树下，歇一会儿。</p>
+    </main>
+
+    <footer class="footbar">
+      <div class="foot-actions">
+        <button class="pill-btn today-btn" id="back-today" type="button" hidden>回到今日</button>
+        <button class="pill-btn archive-btn" id="open-archive" type="button">
+          往期
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <dialog class="archive" id="archive" aria-labelledby="archive-title">
+    <div class="archive-inner">
+      <header class="archive-head">
+        <div>
+          <p class="archive-kicker">Elmdoze</p>
+          <h2 id="archive-title">往期</h2>
+        </div>
+        <button class="close-btn" id="close-archive" type="button" aria-label="关闭往期">
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+
+      <ol class="archive-list" id="archive-list"></ol>
+    </div>
+  </dialog>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
