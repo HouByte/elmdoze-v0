@@ -10,17 +10,43 @@
 - 仓库名：`houbyte/elmdoze-v0`（`品牌-版本` 格式，表示临时版本；正式站以后可用 `elmdoze` 或 `elmdoze-www`）
 - 访问地址（最终形态）：
   - `https://www.elmdoze.com` —— 主地址，自定义域名，已强制 HTTPS
-  - `https://elmdoze.com` —— 301 跳到 www（apex 由 GitHub 自动跳转到 www 子域）
+  - `https://elmdoze.com` —— 301 跳到 www（apex 由 GitHub 自动跳转到 www 子域；**前提是 apex 配齐 4 条 A 记录**，见下方 DNS）
   - `https://houbyte.github.io/` —— 个人主页用户站（仓库 `houbyte.github.io`），当前同样展示这个占位首屏
-  - `https://houbyte.github.io/elmdoze-v0/` —— 项目站路径，301 跳到域名，日常不用管
+  - `https://houbyte.github.io/elmdoze-v0` —— 项目站路径，301 跳到域名，日常不用管
 - `CNAME` 文件内容为 `www.elmdoze.com`：子域名签发证书只需几秒，apex 域名反而容易卡在证书签发上；apex 由 GitHub 自动 301 到 www
-- DNS（DNSPod）：`@` 一条 A 记录指向任意一个 Pages IP（如 `185.199.111.153`，apex 只承担跳转），`www` 一条 CNAME 指向 `houbyte.github.io`；其余三条 A 属冗余，想加再加，不影响使用
+- DNS（DNSPod）：
+  - `www` 一条 CNAME 指向 `houbyte.github.io`
+  - `@` 必须配齐 4 条 A 记录（`185.199.108.153`、`185.199.109.153`、`185.199.110.153`、`185.199.111.153`），建议再配 4 条 AAAA（`2606:50c0:8000::153` ~ `2606:50c0:8003::153`）
+  - GitHub 只有在 apex 的 A 记录配齐时才自动 301 到 www；只配 1~2 条时 apex 直接返回 404 “Site not found”
 - 用户站不放 CNAME：用户站若绑自定义域名会套用到名下所有项目站
 - 部署：GitHub Pages → Source 选 **Deploy from a branch**，Branch 选 `main`、目录选 `/ (root)`
 - 自定义域名：在仓库根目录新增 `CNAME` 文件，内容写你实际持有的域名（例如 `elmdoze.com`），
   再到 Settings → Pages 填 Custom domain 并勾选 Enforce HTTPS；`www` 用 CNAME 指向 `houbyte.github.io`
 - `.nojekyll` 让 Pages 原样发布静态文件；全站使用相对路径，项目子路径与自定义域名根路径都能跑
-- 仓库公开即可（免费 Pages 需要公开仓库），注意别把个人隐私写进 README
+- 仓库必须保持 **public**：免费 Pages 不支持私有仓库，把 `elmdoze-v0` 改成 private 会立刻下线 Pages 站点、
+  自定义域名随即变成 404（2026-12-27 发生过一次，恢复步骤见「故障排查」），注意别把个人隐私写进 README
+
+## 故障排查
+
+站点整体 404、GitHub Pages 返回 “Site not found”，几乎都是**仓库被改成了 private**：Pages 站点会一起下线，
+自定义域名随之失效。仓库变 private 后 Pages 配置（自定义域名、CNAME）全部丢失，需要重走一遍：
+
+```bash
+# 1. 改回公开
+gh api -X PATCH repos/HouByte/elmdoze-v0 -f visibility=public
+
+# 2. 重新启用 Pages（main 分支 / 根目录）；实测会自动读取仓库根目录的 CNAME
+gh api -X POST repos/HouByte/elmdoze-v0/pages -f 'source[branch]=main' -f 'source[path]=/'
+
+# 3. 兜底：显式写入自定义域名 + 强制 HTTPS（PUT 返回 204 属正常）
+gh api -X PUT repos/HouByte/elmdoze-v0/pages -F cname=www.elmdoze.com -F https_enforced=true
+
+# 4. 确认构建状态与配置
+gh api repos/HouByte/elmdoze-v0/pages
+gh api repos/HouByte/elmdoze-v0/pages/builds/latest
+```
+
+第 2 步之后证书由 Let's Encrypt 自动签发，通常 1~2 分钟内 `https://www.elmdoze.com` 就能访问。
 
 ## 预览
 
